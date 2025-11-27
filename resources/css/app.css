@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+
+@plugin 'flowbite/plugin';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../node_modules/flowbite';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+@layer utilities {
+    * {
+        @apply scroll-smooth;
+    }
+
+    .container {
+        @apply w-[95%] md:w-[90%] xl:w-[85%];
+    }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Gradient Button
+.btn-gradient {
+    border-radius: 50px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+.btn-gradient:hover {
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+}
+
+/* Card Hover Effect */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15);
+}
+
+/* Line Clamp (untuk excerpt) */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn-gradient {
+    border-radius: 50px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+.btn-gradient:hover {
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+}
+
+::selection{
+    
+}
